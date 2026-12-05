@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Updating My Robot Learning Priors - October 2026</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #fffaf4;
+            padding: 48px 24px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+        #content {
+            max-width: 6in;
+            text-align: left;
+            width: 100%;
+        }
+        h1 { font-size: 2.0em; margin: 0 0 0.8em 0; line-height: 1.2; scroll-margin-top: 20px; }
+        h2 { font-size: 1.5em; margin: 1.8em 0 0.6em 0; scroll-margin-top: 20px; }
+        h3 { font-size: 1.2em; margin: 1.5em 0 0.5em 0; scroll-margin-top: 20px; }
+        h4 { scroll-margin-top: 20px; }
+        p { margin: 0 0 1.2em 0; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { color: #1d4ed8; text-decoration: underline; }
+        img { max-width: 100%; height: auto; margin: 1.5em 0; }
+        code {
+            font-family: 'Courier New', monospace;
+            background: #e5e5e5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+        blockquote {
+            border-left: 3px solid #888;
+            padding-left: 1em;
+            margin: 1.2em 0;
+            color: #555;
+            font-style: italic;
+        }
+        blockquote.block {
+            border: 3px double #5a4638;
+            background: #fffdf5;
+            padding: 1.2em 1.5em;
+            margin: 1em auto;
+            color: #2c1810;
+            font-style: normal;
+            position: relative;
+            box-shadow: 2px 2px 0px #d9d4c7;
+        }
+        blockquote.block p:last-child {
+            margin-bottom: 0;
+        }
+        ul, ol { margin: 0 0 1.2em 1.5em; }
+        li { margin: 0.3em 0; }
+        video { max-width: 100%; height: auto; margin: 1.5em 0; }
+        .placeholder {
+            border: 2px dashed #bbb;
+            color: #888;
+            padding: 2em 1em;
+            margin: 1.5em 0;
+            text-align: center;
+            font-style: italic;
+        }
+        p.aside { color: #555; }
+        hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
+        .video-player { position: relative; margin: 1.5em auto; }
+        .video-player video { display: block; width: 100%; margin: 0; border-radius: 4px; }
+        .video-player .play-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 64px; height: 64px; border-radius: 50%; border: none;
+            background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 24px;
+            cursor: pointer; transition: opacity 0.2s, background 0.2s;
+        }
+        .video-player .play-btn:hover { background: rgba(0, 0, 0, 0.75); }
+        .video-player.playing .play-btn { opacity: 0; }
+        .video-player.playing:hover .play-btn { opacity: 1; }
+        li > p { margin: 0; }
+        nav.toc { margin: 1.5em 0 2em 0; padding: 1em 1.2em; border-left: 3px solid #ddd; }
+        nav.toc .toc-title { font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888; margin-bottom: 0.4em; }
+        nav.toc ul { list-style: none; margin: 0; padding: 0; }
+        nav.toc li { margin: 0.25em 0; }
+        nav.toc li.toc-h4 { padding-left: 1.2em; font-size: 0.9em; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+</head>
+<body>
+    <!-- The post text lives in body.md and is rendered here on page load. Edit body.md, then refresh. -->
+    <div id="content"></div>
+    <script>
+        const BYLINE = '<p>Written by: <a href="https://farazsrahman.github.io/">Faraz Rahman</a></p>';
+        // Every video on the page uses this player: a big play/pause button, no browser controls.
+        // Full text-column width by default; pass a width (e.g. ![[clip.mp4|400]]) to make it narrower.
+        const videoPlayer = (src, width) => `
+<div class="video-player"${width ? ` style="max-width: ${width}px"` : ''}>
+  <video src="${src}" playsinline preload="metadata"></video>
+  <button class="play-btn" aria-label="Play video">&#9654;</button>
+</div>`;
+
+        const slugify = (s) => s.replace(/<[^>]+>/g, '').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/[-\s]+/g, '-');
+
+        // Turn Obsidian-flavored markdown into plain markdown / HTML.
+        // Slugs of subheadings that came from bold-only lines; these stay out of the table of contents.
+        const boldHeadings = new Set();
+
+        function preprocess(md) {
+            const anchors = {};
+            md = md.replace(/^_{3,}\s*\n/, '');
+            // Drop <!-- comments --> before parsing. A comment on its own line(s) is removed with its line,
+            // so the text around it stays one paragraph.
+            md = md.replace(/^[ \t]*<!--[\s\S]*?-->[ \t]*\n/gm, '').replace(/<!--[\s\S]*?-->/g, '');
+            // "### Heading" followed by a "^blockid" line
+            md = md.replace(/^(#+) (.+)\n\^(\w+)\s*$/gm, (_, hashes, title, id) => {
+                anchors[id] = slugify(title);
+                return `${hashes} ${title}`;
+            });
+            // A paragraph that is only **bold text** (optionally "^blockid") becomes a subheading
+            md = md.replace(/^\*\*((?:[^*\n]|\*[^*\n]+\*)+?)\*\*\s*(?:\^(\w+))?\s*$/gm, (_, title, id) => {
+                if (id) anchors[id] = slugify(title);
+                boldHeadings.add(slugify(title.replace(/\*/g, '')));
+                return `#### ${title}`;
+            });
+            // [[Page#^blockid|text]] -> link to the section on this page
+            md = md.replace(/\[\[[^\]#|]*#\^(\w+)\|([^\]]+)\]\]/g, (_, id, text) => `[${text}](#${anchors[id] || id})`);
+            // ![[file.mp4]] / ![[file.png|300]] -> media from the media/ folder
+            md = md.replace(/!\[\[([^\]|]+)(?:\|(\d+))?\]\]\n?/g, (_, name, width) => {
+                if (/\.(mp4|webm|mov)$/i.test(name)) return `\n${videoPlayer(`media/${name}`, width)}\n\n`;
+                const tag = `<img src="media/${name}" alt="" width="${width || 500}" />`;
+                return `\n<div align="center">\n  ${tag}\n</div>\n\n`;
+            });
+            // [Insert ...] / [Build ...] -> visible TODO box
+            // [TOC] on its own line -> table of contents (filled in after rendering)
+            md = md.replace(/^\[TOC\]\s*$/gm, '<nav class="toc"></nav>\n');
+            md = md.replace(/^\[((?:Insert|Build)[^\]]*)\]\s*$/gm, '<div class="placeholder">TODO: $1</div>\n');
+            return md;
+        }
+
+        function setupVideoPlayers() {
+            document.querySelectorAll('.video-player').forEach((wrap) => {
+                const video = wrap.querySelector('video');
+                const btn = wrap.querySelector('.play-btn');
+                const toggle = () => (video.paused ? video.play() : video.pause());
+                btn.addEventListener('click', toggle);
+                video.addEventListener('click', toggle);
+                video.addEventListener('play', () => { wrap.classList.add('playing'); btn.innerHTML = '&#10074;&#10074;'; btn.setAttribute('aria-label', 'Pause video'); });
+                video.addEventListener('pause', () => { wrap.classList.remove('playing'); btn.innerHTML = '&#9654;'; btn.setAttribute('aria-label', 'Play video'); });
+                video.addEventListener('ended', () => { video.currentTime = 0; });
+            });
+        }
+
+        // Which heading levels appear in the table of contents (### = h3 sections, #### = h4 subsections).
+        const TOC_LEVELS = 'h3, h4';
+        function buildTOC(content) {
+            const items = [...content.querySelectorAll(TOC_LEVELS)].filter((h) => !boldHeadings.has(h.id)).map((h) =>
+                `<li class="toc-${h.tagName.toLowerCase()}"><a href="#${h.id}">${h.innerHTML}</a></li>`).join('');
+            content.querySelectorAll('nav.toc').forEach((nav) => {
+                nav.innerHTML = `<div class="toc-title">Contents</div><ul>${items}</ul>`;
+            });
+        }
+
+        // LaTeX: $$...$$ (display) and $...$ (inline). Math is swapped out for placeholders before the
+        // markdown parser runs (so _ and * inside it are left alone), then rendered with KaTeX.
+        function stashMath(md, store) {
+            const put = (tex, display) => `@@MATH${store.push(katex.renderToString(tex, { displayMode: display, throwOnError: false })) - 1}@@`;
+            md = md.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => put(tex.trim(), true));
+            return md.replace(/\$(?!\s)([^\n$]+?)(?<!\s)\$(?!\d)/g, (_, tex) => put(tex, false));
+        }
+        const restoreMath = (html, store) => html.replace(/@@MATH(\d+)@@/g, (_, i) => store[i]);
+
+        async function render() {
+            const content = document.getElementById('content');
+            try {
+                const res = await fetch('body.md', { cache: 'no-cache' });
+                if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+                const math = [];
+                content.innerHTML = restoreMath(marked.parse(preprocess(stashMath(await res.text(), math))), math);
+            } catch (err) {
+                content.innerHTML = `<p>Could not load body.md (${err.message}). If you opened this file directly, serve the site with a local web server instead.</p>`;
+                return;
+            }
+            content.querySelectorAll('h1, h2, h3, h4').forEach((h) => { h.id = slugify(h.innerHTML); });
+            buildTOC(content);
+            content.querySelectorAll('p').forEach((p) => {
+                if (p.children.length === 1 && p.firstElementChild.tagName === 'EM' && p.textContent.trim() === p.firstElementChild.textContent.trim()) p.classList.add('aside');
+            });
+            const h1 = content.querySelector('h1');
+            if (h1) {
+                document.title = h1.textContent;
+                h1.insertAdjacentHTML('afterend', BYLINE);
+            }
+            setupVideoPlayers();
+            if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+        }
+        render();
+    </script>
+</body>
+</html>
