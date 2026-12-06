@@ -58,9 +58,7 @@
 
   <div class="toggle-wrapper">
     <label for="toggle-projects">Projects</label>
-    <!-- hidden: Other tab
-    <label for="toggle-notes" id="notes-header">Other</label>
-    -->
+    <label for="toggle-notes" id="notes-header">Writing</label>
   </div>
 
     <style>
@@ -90,16 +88,20 @@
       }
 
 
+    /* Both panels share one grid cell, so the container is always as tall
+       as the taller panel and switching tabs doesn't shift the page. */
+    .tab-panels {
+      display: grid;
+    }
+
     #projects-section, #notes-section {
-      display: none;
+      grid-area: 1 / 1;
+      visibility: hidden;
     }
 
-    #toggle-projects:checked ~ #projects-section {
-      display: block;
-    }
-
-    #toggle-notes:checked ~ #notes-section {
-      display: block;
+    #toggle-projects:checked ~ .tab-panels #projects-section,
+    #toggle-notes:checked ~ .tab-panels #notes-section {
+      visibility: visible;
     }
 
     #notes-section p {
@@ -180,6 +182,7 @@
     }
   }
 </style>
+<div class="tab-panels">
 <div id="projects-section">
   <div class="projects-container">
       <!-- <h2>Projects</h2> -->
@@ -306,7 +309,7 @@
                 <h3>TyPorch</h3>
                 
                 
-                  <p>This is a homebrewed C++ deep learning compiler that lets you design and optimize your own sequential neural networks. Check out the repo for more!</p>
+                  <p>This is a homebrewed C++ deep learning compiler that lets you design and optimize your own sequential neural networks. My last project before coding-LLMs!</p>
                 
                 
                 
@@ -324,17 +327,9 @@
 </div>
 
 <div id="notes-section">
-  <p><strong>Writing</strong></p>
-  <p><a href="blogs/labor-automation-i/index.html" target="_blank" rel="noopener noreferrer">Labor & Automation I</a></p>
-  <p><a href="https://x.com/farazsrahman/status/1989921289889321078?s=20" target="_blank" rel="noopener noreferrer">Hebbian MLPs</a></p>
-  <br/>
-  <p><strong>Notes</strong></p>
-  <p><a href="pdfs/accel-opt.pdf" target="_blank" rel="noopener noreferrer">Notes on Acceleration in Optimization</a> </p>
-  <p><a href="pdfs/scaling-notes.pdf" target="_blank" rel="noopener noreferrer">Notes on Reward Scaling Laws</a> (WIP)</p>
-  <br/>
-  <p><strong>Code</strong></p>
-  <p><a href="https://github.com/farazsrahman/psro-games" target="_blank" rel="noopener noreferrer">Policy Space Response Oracles in NF Games</a></p>
-  <p><a href="https://github.com/farazsrahman/robosumo-torch" target="_blank" rel="noopener noreferrer">Robosumo RL Env in PyTorch</a></p>
+  <p><a href="blogs/robot-update-2026/index.html" target="_blank" rel="noopener noreferrer">Updating My Robot Learning Priors (Nov 2026)</a></p>
+  <p><a href="pdfs/accel-opt.pdf" target="_blank" rel="noopener noreferrer">Notes on Acceleration in Optimization (Dec 2025)</a></p>
+</div>
 </div>
 
   <footer class="pt-5 my-5 text-muted">

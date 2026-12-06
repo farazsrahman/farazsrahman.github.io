@@ -34,22 +34,18 @@ The only reasonable assumption I can make is that robotic control will have a si
 Though, beyond sheer performance on benhcmark tasks, I think the *least appreciated* capability of Astra is it's *prompt-ability*.
 
 
-**Prompt-ability is a Game Changer for Startups and for RL**
+**Prompt-ability**
 
 Startups are better off iterating on what tasks their robot does to help their business rather than iterating on policies to improve performance on a particular task. Previous VLAs so far have had poor "promptability", and we haven't seen any robot companies that can be truly "hands-off" with the model. In particular, Physical Intelligence's [API Beta](https://www.pi.website/blog/api-beta) still required deployment companies to collect their own data for fine-tuning to adapt to new tasks. I don't see a world where the startup ecosystem thrives on fine-tuning shops. 
 ![[pi-api-ft.svg]]
+Caption: Workflow diagram for the Pi API Beta program from their official announcement blog.
 
-In my book, GPT-6 Astra's most impressive quality is the level with which a user can modify it's *behavior* via language alone. I was hacking around with a modular design task when I realized how empowering being able to critique your robot in english actually is. 
+In my book, GPT-6 Astra's most impressive property is that a user can meaningfully shape it's *behavior* via language alone. I built a task in ManiSkill to test out Astra's ability to follow indstructions. Astra is given a pre-specified design and asked to stack the blocks on the table to achieve it. The first attempt was succesfuly but some blocks were placed incorrectly making it impossible to fix the structure. The fix was as *simple* as prompt-engineering Astra to inspect placements and fix mistakes!
 
-![[astra-verified-stacking.mp4]]
+![[astra-prompt-comparison.mp4]]
+Caption: Astra demonstrates improvement in performance for a block stacking task when asking it to fix its own mistakes.
 
-NOTE: This section is WIP
-
-A second item to note is that promptability is going to *accelerate robot reinforcement learning* in sim and the real-world. In 2025, there was a lot of buzz about reinforcement learning on action-chunked policies by to action-chunk outputs flow policies. These methods add exploratory noise in the low-level control outputs of a robot. In the real-world it's often easier to get expert demonstrations from tele-op than hope that Gaussian-noise and value function could find it. 
-
-However for well-promptable models allows RL to search for better robot behaviors from varying prompts that may lead to semantically different actions that can meaningfully improve as task. 
-
-
+A second item to note is that promptability is going to *accelerate robot reinforcement learning*. In 2025, there was a lot of buzz about RL on action-chunked policies. These methods added exploratory noise to the action-commands of a robot to emulate the Gaussian policies used for classic deep-RL control results. In reality, an $\epsilon$ nudge to your policy's low-level outputs isn't going to save it from misplacing a block. In the example, above what was necessary was *a semantic change* in the plan that Astra use to grasp blocks entirely. Building the bridge between language and semantic control of our robot will allow LLM RL approaches to perform much faster autonomous improvement to policies. 
 
 
 ### WAMs Miss the Point

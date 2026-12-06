@@ -70,6 +70,15 @@
             font-style: italic;
         }
         p.aside { color: #555; }
+        /* Figure captions: a "Caption: ..." line in body.md, usually right under an image or video. */
+        p.caption {
+            font-size: 0.88em;
+            line-height: 1.5;
+            color: #555;
+            text-align: center;
+            max-width: 90%;
+            margin: -0.8em auto 1.8em auto;
+        }
         hr { border: none; border-top: 1px solid #ccc; margin: 2em 0; }
         .video-player { position: relative; margin: 1.5em auto; }
         .video-player video { display: block; width: 100%; margin: 0; border-radius: 4px; }
@@ -137,6 +146,8 @@
                 const tag = `<img src="media/${name}" alt="" width="${width || 500}" />`;
                 return `\n<div align="center">\n  ${tag}\n</div>\n\n`;
             });
+            // "Caption: some *markdown* text" on its own line -> small centered figure caption
+            md = md.replace(/^Caption:[ \t]*(.+?)[ \t]*$/gm, (_, text) => `\n<p class="caption">${marked.parseInline(text)}</p>\n\n`);
             // [Insert ...] / [Build ...] -> visible TODO box
             // [TOC] on its own line -> table of contents (filled in after rendering)
             md = md.replace(/^\[TOC\]\s*$/gm, '<nav class="toc"></nav>\n');
