@@ -1,6 +1,6 @@
 ____
 
-# Update on Robot Learning (October 2026)
+# Update on Robot Learning (November 2026)
 
 ![[scene.mp4]]
 
@@ -19,7 +19,7 @@ I landed in SF to find a layer of angst surrounding GPT-6 Astra's performance on
 <!-- This order-of-magnitude improvement in performance has most reminiscent of the early days in coding agents.  -->
 Seeing ChatGPT [physically paint the Golden Gate bridge](https://x.com/cdngdev/status/2097339677128982873) yielded a similar feeling to watching Claude generate trust-worthy python code for the first time. The wall between the LLMs and physical world has been torn down (and it seems quite violently too). 
 
-A lot of blogs / papers have already discussed the meaning of this result in depth, so I'll highlight two that I think provide a good overview: [End of Robot Learning and The Last Research Agenda](https://vedder.io/misc/end_of_robot_learning.html), [Astranomy: An empirical study of GPT-6 Astra as a native robot policy](https://research.nvidia.com/labs/srl/projects/astranomy/).
+A lot of blogs / papers have already discussed the meaning of this result in depth, so I'll highlight two that I think provide a good overview: [End of Robot Learning and The Last Research Agenda](https://vedder.io/misc/end_of_robot_learning.html), [GPT‑6 Astra on robotic manipulation](https://openai.robocurve.org/gpt-6-astra/).
 
 In short, OpenAI is training ChatGPT on verifiable 3D reasoning tasks (e.g. GPT-6's release [video](https://openai.com/index/gpt-6-astra/) featured 3D design in Blender) that have strong transfer to robotic manipulation, and are directly training on robotics tasks now. As is the established pattern with coding and math, we should only expect frontier models to *destroy* any task in front of them with verifiable reward.  
 
@@ -43,6 +43,8 @@ In my book, GPT-6 Astra's most impressive quality is the level with which a user
 
 ![[astra-verified-stacking.mp4]]
 
+NOTE: This section is WIP
+
 A second item to note is that promptability is going to *accelerate robot reinforcement learning* in sim and the real-world. In 2025, there was a lot of buzz about reinforcement learning on action-chunked policies by to action-chunk outputs flow policies. These methods add exploratory noise in the low-level control outputs of a robot. In the real-world it's often easier to get expert demonstrations from tele-op than hope that Gaussian-noise and value function could find it. 
 
 However for well-promptable models allows RL to search for better robot behaviors from varying prompts that may lead to semantically different actions that can meaningfully improve as task. 
@@ -53,12 +55,12 @@ However for well-promptable models allows RL to search for better robot behavior
 ### WAMs Miss the Point
 ^f822e0
 
-*This section is going to be similar spirit to [[Updating My Robot Learning Priors in October 2026#^1eceb1|LLM got your policy]], general intelligence is king.*
+*This section is going to be similar spirit to the section [[Updating My Robot Learning Priors in October 2026#^1eceb1|above]], it may be easier to build capable robots on top of general intelligence than build general intelligence out of capable robots.*
 
 <!-- Scaled up world models like the [Genie series](https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/) have inspired  -->
 A handful of startups have adapted their "VLA" pre-training recipes into "WAM" pre-training which spit out video in addition to action chunks. It shouldn't be surprising ingesting that more data via video-prediction improves model performance, but I think this approach  *misses the forest for the trees*. The value of world models provide were the opportunity to build robotics on top of a broad foundation of *general intelligence* not the other way around. 
 
-[Insert diagram: Bottom-up vs. Top-down intelligence]
+<!-- [Insert diagram: Bottom-up vs. Top-down intelligence] -->
 
 For perspective, consider if we took all the code from the GPT-4 pre-training corpus and then trained an LLM on the coding data *only*. We would probably have a world-class code completion model. If we included documentation and in-line comments as additional natural language signal, perhaps this completion model would build rudimentary prompt-ability. 
 <!-- Maybe the model would even be strong enough for some to raise their eyebrows and begin to question the future of software engineering.  -->
@@ -78,12 +80,12 @@ Building a strong "world model" was largely constrained (no surprise) by access 
 
 Coding agents paired with photo-realistic simulation may now be both cheaper and higher-signal. I can literally prompt Claude Code to make the Jenga task from [[Updating My Robot Learning Priors in October 2026#^1eceb1|above]] look photo-realistic without changing out of the Maniskill sim!
 
-![[photoreal_jenga.png|300]]
+![[photoreal_jenga_lit.png|300]]
 
 More than this, when you generate environments in a sim you get supervisory labels for free. 
 
 
-[Insert diagram: photoreal_jenga_w_label.png]
+![[photoreal_jenga_w_label.png|300]]
 
 
 Agent-driven scene generation will undoubtedly become the cheapest source of 3D data for world/omni-model training. Code-as-policy scripts can provide expert action trajectories for any novel / interesting task a human (more likely agent) can think of. 
@@ -97,7 +99,7 @@ In fact, we can already do this with toy versions of the problem!
 3) It has continuous physics and contact dynamics which are important problems for physical intelligence to understand. -->
 I've been trying to train a state-based dynamics model for the [Kinetix 2D Physics Engine](https://kinetix-env.github.io/) to understand how hard it is to get a neural network to learn physics. Pre-training this dynamics (world) model is hard, but one of the most valuable levers has been asking Claude Code to generate diverse environments *and* policies to build a pre-training corpus. 
 
-[Build and insert diagram of pre-training data]
+![[kinetix_three_panel.gif|800]]
 
 Extending this to 3D and photo-realistic sims should not be hard to imagine, and is a direct lever that allows compute in and performance out. 
 
@@ -116,7 +118,7 @@ A day of iteration between three steps let me put together a policy with 90% suc
 
 Here is a quick look at the async-inference architecture and visualizer I had Claude build out
 
-[Insert diagram: SO-101 with digital twin video]
+![[so101-async-grasps.mp4]]
 
 I'm going to leave further details to a dedicated dev log. 
 
